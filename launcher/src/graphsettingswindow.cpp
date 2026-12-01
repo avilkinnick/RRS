@@ -455,8 +455,6 @@ void GraphSettingsWindow::updateGraphSettings(FieldsDataList &fd_list, Ui::Graph
 void GraphSettingsWindow::applyGraphSettings(FieldsDataList &fd_list,
                                              Ui::GraphSettingsWindow *ui)
 {
-    int idx = 0;
-
     changeSetting(WIDTH, fd_list, ui->sbWindowWidth->value());
     changeSetting(HEIGHT, fd_list, ui->sbWindowHeight->value());
 
@@ -484,8 +482,12 @@ void GraphSettingsWindow::applyGraphSettings(FieldsDataList &fd_list,
     int gpu_idx = ui->cbListGPU->currentIndex();
     if (gpu_idx >= 0 && gpu_idx < static_cast<int>(gpus_info.size()))
     {
-        changeSetting(PHYSICAL_DEVICE_VENDOR_ID, fd_list, static_cast<uint32_t>(gpus_info[gpu_idx].vendorID));
-        changeSetting(PHYSICAL_DEVICE_DEVICE_ID, fd_list, static_cast<uint32_t>(gpus_info[gpu_idx].deviceID));
+        const auto &gpu_info = gpus_info[gpu_idx];
+        const auto vendorID = static_cast<std::uint32_t>(gpu_info.vendorID);
+        const auto deviceID = static_cast<std::uint32_t>(gpu_info.deviceID);
+
+        changeSetting(PHYSICAL_DEVICE_VENDOR_ID, fd_list, vendorID);
+        changeSetting(PHYSICAL_DEVICE_DEVICE_ID, fd_list, deviceID);
     }
 
     if (ui->cbWindowDecoration->checkState() == Qt::CheckState::Checked)
