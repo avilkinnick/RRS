@@ -2,12 +2,15 @@
 #define     FIND_SETTINGS_H
 
 #include    <CfgEditor.h>
+
+#include    <QString>
 #include    <QVariant>
 
-QPair<QString, QVariant> findSetting(QString setting,
-                                     FieldsDataList &fd_list,
-                                     int &idx);
+const QVariant *findSetting(const QString &setting,
+                            const FieldsDataList &fd_list);
 
-QPair<QString, QVariant> findSetting(QString setting, FieldsDataList &fd_list);
+bool changeSetting(const QString &setting,
+                   FieldsDataList &fd_list,
+                   QVariant value);
 
-#endif
+#endif // FIND_SETTINGS_H

@@ -1,35 +1,42 @@
 #include    <find-settings.h>
 
+#include    <CfgEditor.h>
+
+#include    <QString>
+#include    <QVariant>
+
 //------------------------------------------------------------------------------
 //
 //------------------------------------------------------------------------------
-QPair<QString, QVariant> findSetting(QString setting,
-                                     FieldsDataList &fd_list,
-                                     int &idx)
+const QVariant *findSetting(const QString &setting,
+                            const FieldsDataList &fd_list)
 {
-    QPair<QString, QVariant> pair;
-
-    for (int i = 0; i < fd_list.size(); ++i)
+    for (const auto &[key, value] : fd_list)
     {
-        pair = fd_list[i];
-
-        if (pair.first == setting)
+        if (key == setting)
         {
-            idx = i;
-            return pair;
+            return &value;
         }
     }
 
-    return pair;
+    return nullptr;
 }
 
 //------------------------------------------------------------------------------
 //
 //------------------------------------------------------------------------------
-QPair<QString, QVariant> findSetting(QString setting, FieldsDataList &fd_list)
+bool changeSetting(const QString &setting,
+                   FieldsDataList &fd_list,
+                   QVariant value)
 {
-    int idx = 0;
-    QPair<QString, QVariant> pair = findSetting(setting, fd_list, idx);
+    for (auto &[key, v] : fd_list)
+    {
+        if (key == setting)
+        {
+            v = value;
+            return true;
+        }
+    }
 
-    return pair;
+    return false;
 }
