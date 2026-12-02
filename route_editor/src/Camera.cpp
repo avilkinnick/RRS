@@ -190,8 +190,11 @@ void Camera::create_orthographic_projection(double aspect_ratio)
         halfHeight = halfDim / aspect_ratio;
     }
 
-    orthographic = vsg::Orthographic::create(-halfWidth, halfWidth, -halfHeight,
-                                             halfHeight, 0.0, radius);
+    orthographic = vsg::Orthographic::create(
+        -halfWidth, halfWidth,
+        -halfHeight, halfHeight,
+        0.0, radius
+    );
 }
 
 void Camera::calc_front()
@@ -199,9 +202,11 @@ void Camera::calc_front()
     const double yaw_rad = vsg::radians(yaw_deg);
     const double pitch_rad = vsg::radians(pitch_deg);
 
-    front = vsg::normalize(vsg::dvec3(std::sin(yaw_rad) * std::cos(pitch_rad),
-                                      std::cos(yaw_rad) * std::cos(pitch_rad),
-                                      std::sin(pitch_rad)));
+    front = vsg::normalize(vsg::dvec3(
+        std::sin(yaw_rad) * std::cos(pitch_rad),
+        std::cos(yaw_rad) * std::cos(pitch_rad),
+        std::sin(pitch_rad)
+    ));
 }
 
 void Camera::calc_right()

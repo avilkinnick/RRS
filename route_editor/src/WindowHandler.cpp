@@ -55,12 +55,14 @@ void WindowHandler::apply(vsg::ConfigureWindowEvent& configureWindow)
         return;
     }
 
-    const std::uint32_t width{configureWindow.width};
-    const std::uint32_t height{configureWindow.height};
+    const std::uint32_t width = configureWindow.width;
+    const std::uint32_t height = configureWindow.height;
 
-    camera->get_perspective()->aspectRatio
-        = static_cast<double>(width) / static_cast<double>(height);
+    const double width_d = static_cast<double>(configureWindow.width);
+    const double height_d = static_cast<double>(configureWindow.height);
+    const double aspect_ratio = width_d / height_d;
 
+    camera->get_perspective()->aspectRatio = aspect_ratio;
     camera->viewportState->set(0, 0, width, height);
 }
 
