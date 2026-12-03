@@ -33,8 +33,10 @@ static constexpr vsg::dvec3 X_AXIS = {1.0, 0.0, 0.0};
 static constexpr vsg::dvec3 Y_AXIS = {0.0, 1.0, 0.0};
 static constexpr vsg::dvec3 Z_AXIS = {0.0, 0.0, 1.0};
 
-StaticObjectManager::StaticObjectManager(EditorContext& editor_ctx,
-                                         std::size_t max_object_count)
+StaticObjectManager::StaticObjectManager(
+    EditorContext &editor_ctx,
+    std::size_t max_object_count
+)
     : editor_ctx(editor_ctx)
     , labels(max_object_count)
     , rel_paths(max_object_count)
@@ -53,16 +55,24 @@ StaticObjectManager::StaticObjectManager(EditorContext& editor_ctx,
 
 // TODO: Add multithreading
 bool StaticObjectManager::add_object(
-    const std::string& label, const std::string& rel_path,
-    const vsg::ref_ptr<vsg::PagedLOD>& paged_lod, const vsg::dvec3& pos,
-    const vsg::dvec3& rot_deg, const vsg::dvec3& scale, bool is_selected,
-    bool is_hidden)
+    const std::string &label,
+    const std::string &rel_path,
+    const vsg::ref_ptr<vsg::PagedLOD> &paged_lod,
+    const vsg::dvec3 &pos,
+    const vsg::dvec3 &rot_deg,
+    const vsg::dvec3 &scale,
+    bool is_selected,
+    bool is_hidden
+)
 {
     if (object_count >= max_object_count)
     {
         Journal::instance()->error(
-            QString("Could not add more static objects.\n"
-                    "Max static object count: %1").arg(max_object_count));
+            QString(
+                "Could not add more static objects.\n"
+                "Max static object count: %1"
+            ).arg(max_object_count)
+        );
 
         return false;
     }
@@ -78,11 +88,12 @@ bool StaticObjectManager::add_object(
 
     const auto mat_transform = vsg::MatrixTransform::create();
     mat_transform->addChild(vsg_switch);
-    mat_transform->matrix = vsg::translate(pos) *
-                            vsg::rotate(vsg::radians(rot_deg.z), Z_AXIS) *
-                            vsg::rotate(vsg::radians(rot_deg.y), Y_AXIS) *
-                            vsg::rotate(vsg::radians(rot_deg.x), X_AXIS) *
-                            vsg::scale(scale);
+    mat_transform->matrix =
+        vsg::translate(pos) *
+        vsg::rotate(vsg::radians(rot_deg.z), Z_AXIS) *
+        vsg::rotate(vsg::radians(rot_deg.y), Y_AXIS) *
+        vsg::rotate(vsg::radians(rot_deg.x), X_AXIS) *
+        vsg::scale(scale);
 
     mat_transforms[object_count] = mat_transform;
     paged_lods[object_count] = paged_lod;
@@ -91,11 +102,10 @@ bool StaticObjectManager::add_object(
     const vsg::observer_ptr<vsg::Viewer> observer_viewer(viewer);
     const auto compile_result = viewer->compileManager->compile(mat_transform);
 
-    viewer->addUpdateOperation(MergeSwitch::create(observer_viewer,
-                                                   editor_ctx.route,
-                                                   vsg::MASK_ALL,
-                                                   mat_transform,
-                                                   compile_result));
+    viewer->addUpdateOperation(MergeSwitch::create(
+        observer_viewer, editor_ctx.route, vsg::MASK_ALL, mat_transform,
+        compile_result
+    ));
 
     mat_transform_to_id[mat_transform.get()] = object_count;
 
@@ -116,12 +126,19 @@ bool StaticObjectManager::add_object(
 
 void StaticObjectManager::remove_object(std::size_t id)
 {
-    assert((object_count > 0) && "Could not call remove_object() when "
-                                 "object count is 0");
-    assert((id < object_count) && "id must be lower than object count");
+    assert(
+        (object_count > 0) &&
+        "Could not call remove_object() when object count is 0"
+    );
 
-    mat_transform_to_id.erase(
-        mat_transform_to_id.find(mat_transforms[id].get()));
+    assert(
+        (id < object_count) &&
+        "id must be lower than object count"
+    );
+
+    mat_transform_to_id.erase(mat_transform_to_id.find(
+        mat_transforms[id].get()
+    ));
 
     selected_objects.remove_if_contains(id);
     hidden_objects.remove_if_contains(id);
@@ -169,9 +186,15 @@ void StaticObjectManager::remove_object(std::size_t id)
 
 bool StaticObjectManager::select_object(std::size_t id)
 {
-    assert((object_count > 0) && "Could not call select_object() when "
-                                 "object count is 0");
-    assert((id < object_count) && "id must be lower than object count");
+    assert(
+        (object_count > 0) &&
+        "Could not call select_object() when object count is 0"
+    );
+
+    assert(
+        (id < object_count) &&
+        "id must be lower than object count"
+    );
 
     if (selected_objects.contains(id))
     {

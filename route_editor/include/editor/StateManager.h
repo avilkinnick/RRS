@@ -29,34 +29,34 @@ enum StateEnum
     STATE_GIZMO_TRANSLATE,
     STATE_GIZMO_ROTATE,
     STATE_GIZMO_SCALE,
-    TOTAL_STATE_COUNT
+    NUM_STATES
 };
 
 class StateManager
 {
 public:
-    StateManager(EditorContext& editor_ctx);
+    StateManager(EditorContext &editor_ctx);
     ~StateManager();
 
     void defer_switch_to(StateEnum state);
     void update(double delta_time);
 
-    State* get_curr_state() const;
+    State *get_curr_state() const;
 
-    RouteNotLoadedState* get_route_not_loaded_state() const;
-    BasicEditorState* get_basic_editor_state() const;
-    NavigationState* get_navigation_state() const;
-    KeyboardTranslateState* get_keyboard_translate_state() const;
-    KeyboardRotateState* get_keyboard_rotate_state() const;
-    KeyboardScaleState* get_keyboard_scale_state() const;
-    GizmoTranslateState* get_gizmo_translate_state() const;
-    GizmoRotateState* get_gizmo_rotate_state() const;
-    GizmoScaleState* get_gizmo_scale_state() const;
+    RouteNotLoadedState *get_route_not_loaded_state() const;
+    BasicEditorState *get_basic_editor_state() const;
+    NavigationState *get_navigation_state() const;
+    KeyboardTranslateState *get_keyboard_translate_state() const;
+    KeyboardRotateState *get_keyboard_rotate_state() const;
+    KeyboardScaleState *get_keyboard_scale_state() const;
+    GizmoTranslateState *get_gizmo_translate_state() const;
+    GizmoRotateState *get_gizmo_rotate_state() const;
+    GizmoScaleState *get_gizmo_scale_state() const;
 
 private:
-    std::array<std::unique_ptr<State>, TOTAL_STATE_COUNT> states;
-    State* current_state;
-    State* deferred_state;
+    std::array<std::unique_ptr<State>, NUM_STATES> states;
+    State *current_state;
+    State *deferred_state;
 };
 
 #endif // EDITOR_STATE_MANAGER_H

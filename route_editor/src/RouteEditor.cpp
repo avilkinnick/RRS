@@ -92,8 +92,8 @@ bool RouteEditor::initialize()
     keyboard = Keyboard::create(editor_ctx.key_bindings);
     command_manager = std::make_unique<CommandManager>();
     camera = Camera::create(editor_ctx);
-    static_object_manager = std::make_unique<StaticObjectManager>(editor_ctx,
-                                                                  1000000);
+    static_object_manager = std::make_unique<StaticObjectManager>(
+        editor_ctx, 1000000);
     route = Route::create(editor_ctx);
     outline_builder = OutlineBuilder::create();
 
@@ -251,19 +251,20 @@ void RouteEditor::configure_shaders()
     const FileSystem& fs = FileSystem::getInstance();
     const auto shaders_dir = fs.combinePath(fs.getDataDir(), "shaders");
 
-    const auto vert_shader = read_shader(shaders_dir.c_str(), "standard.vert",
-                                         vsg_options);
+    const auto vert_shader = read_shader(
+        shaders_dir.c_str(), "standard.vert", vsg_options);
 
-    configure_shader_set(shaders_dir.c_str(), vert_shader,
-                         "standard_flat_shaded.frag", vsg_options, "flat",
-                         flat_shader);
+    configure_shader_set(
+        shaders_dir.c_str(), vert_shader, "standard_flat_shaded.frag",
+        vsg_options, "flat", flat_shader);
 
-    configure_shader_set(shaders_dir.c_str(), vert_shader, "standard_pbr.frag",
-                         vsg_options, "pbr", pbr_shader);
+    configure_shader_set(
+        shaders_dir.c_str(), vert_shader, "standard_pbr.frag",
+        vsg_options, "pbr", pbr_shader);
 
-    configure_shader_set(shaders_dir.c_str(), vert_shader,
-                         "standard_phong.frag", vsg_options, "phong",
-                         phong_shader);
+    configure_shader_set(
+        shaders_dir.c_str(), vert_shader, "standard_phong.frag",
+        vsg_options, "phong", phong_shader);
 
     const auto rasterization_state = vsg::RasterizationState::create();
     rasterization_state->cullMode = VK_CULL_MODE_NONE;

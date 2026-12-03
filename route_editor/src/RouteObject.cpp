@@ -26,17 +26,22 @@
 static vsg::dvec3 to_euler_deg(const vsg::dquat& q)
 {
     return vsg::dvec3{
-        vsg::degrees(std::atan2(2.0 * (q.w * q.x + q.y * q.z),
-                                1.0 - 2.0 * (q.x * q.x + q.y * q.y))),
+        vsg::degrees(std::atan2(
+            2.0 * (q.w * q.x + q.y * q.z),
+            1.0 - 2.0 * (q.x * q.x + q.y * q.y)
+        )),
         vsg::degrees(std::asin(2.0 * (q.w * q.y - q.z * q.x))),
-        vsg::degrees(std::atan2(2.0 * (q.w * q.z + q.x * q.y),
-                                1.0 - 2.0 * (q.y * q.y + q.z * q.z)))};
+        vsg::degrees(std::atan2(
+            2.0 * (q.w * q.z + q.x * q.y),
+            1.0 - 2.0 * (q.y * q.y + q.z * q.z)
+        ))
+    };
 }
 
-RouteObject::RouteObject(EditorContext& editor_ctx,
-                         const vsg::ref_ptr<vsg::PagedLOD>& paged_lod,
-                         const std::string& label, const vsg::dvec3& position,
-                         const vsg::dvec3& rot_deg, const vsg::dvec3& scale)
+RouteObject::RouteObject(
+    EditorContext& editor_ctx, const vsg::ref_ptr<vsg::PagedLOD>& paged_lod,
+    const std::string& label, const vsg::dvec3& position,
+    const vsg::dvec3& rot_deg, const vsg::dvec3& scale)
     : label(label)
     , editor_ctx(editor_ctx)
     , position(position)
@@ -116,24 +121,27 @@ void RouteObject::move(const vsg::dvec3& delta_position)
     set_position(position + delta_position);
 }
 
-void RouteObject::rotate_around_pivot(const vsg::dvec3& pivot,
-                                      const vsg::dvec3& axis, double radians,
-                                      const vsg::dmat4& matrix)
+void RouteObject::rotate_around_pivot(
+    const vsg::dvec3& pivot, const vsg::dvec3& axis, double radians,
+    const vsg::dmat4& matrix)
 {
-    this->matrix = vsg::translate(pivot) *
-                   vsg::rotate(vsg::dquat(radians, axis)) *
-                   vsg::translate(-pivot) * matrix;
+    this->matrix =
+        vsg::translate(pivot) *
+        vsg::rotate(vsg::dquat(radians, axis)) *
+        vsg::translate(-pivot) * matrix;
 
     decompose_matrix();
     update_bounds();
 }
 
-void RouteObject::scale_relative_to_pivot(const vsg::dvec3& pivot,
-                                          const vsg::dvec3& scale,
-                                          const vsg::dmat4& matrix)
+void RouteObject::scale_relative_to_pivot(
+    const vsg::dvec3& pivot, const vsg::dvec3& scale, const vsg::dmat4& matrix)
 {
-    this->matrix = vsg::translate(pivot) * vsg::scale(scale) *
-                   vsg::translate(-pivot) * matrix;
+    this->matrix =
+        vsg::translate(pivot) *
+        vsg::scale(scale) *
+        vsg::translate(-pivot) *
+        matrix;
 
     decompose_matrix();
     update_bounds();
@@ -161,9 +169,11 @@ RouteObjectsIterator RouteObject::show()
 
     RouteObjects& hidden_objects = editor_ctx.hidden_objects;
 
-    return hidden_objects.erase(std::find(hidden_objects.begin(),
-                                hidden_objects.end(),
-                                vsg::ref_ptr(this)));
+    return hidden_objects.erase(std::find(
+        hidden_objects.begin(),
+        hidden_objects.end(),
+        vsg::ref_ptr(this)
+    ));
 }
 
 bool RouteObject::select()
@@ -213,9 +223,11 @@ RouteObjectsIterator RouteObject::deselect()
 
     auto& selected_objects = editor_ctx.selected_objects;
 
-    const auto it = selected_objects.erase(std::find(selected_objects.begin(),
-                                                     selected_objects.end(),
-                                                     vsg::ref_ptr(this)));
+    const auto it = selected_objects.erase(std::find(
+        selected_objects.begin(),
+        selected_objects.end(),
+        vsg::ref_ptr(this)
+    ));
 
     editor_ctx.gizmo->update_position();
 
@@ -224,8 +236,8 @@ RouteObjectsIterator RouteObject::deselect()
 
 vsg::ref_ptr<RouteObject> RouteObject::copy() const
 {
-    return RouteObject::create(editor_ctx, paged_lod, label, position, rot_deg,
-                               scale);
+    return RouteObject::create(
+        editor_ctx, paged_lod, label, position, rot_deg, scale);
 }
 
 void RouteObject::save_matrix()
@@ -247,11 +259,12 @@ void RouteObject::update_matrix()
     constexpr vsg::dvec3 Y_AXIS = {0.0, 1.0, 0.0};
     constexpr vsg::dvec3 Z_AXIS = {0.0, 0.0, 1.0};
 
-    matrix = vsg::translate(position) *
-             vsg::rotate(vsg::radians(rot_deg.z), Z_AXIS) *
-             vsg::rotate(vsg::radians(rot_deg.y), Y_AXIS) *
-             vsg::rotate(vsg::radians(rot_deg.x), X_AXIS) *
-             vsg::scale(scale);
+    matrix =
+        vsg::translate(position) *
+        vsg::rotate(vsg::radians(rot_deg.z), Z_AXIS) *
+        vsg::rotate(vsg::radians(rot_deg.y), Y_AXIS) *
+        vsg::rotate(vsg::radians(rot_deg.x), X_AXIS) *
+        vsg::scale(scale);
 
     update_bounds();
 }
