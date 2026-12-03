@@ -17,12 +17,12 @@ class ConfigureWindowEvent;
 class WindowHandler : public vsg::Inherit<vsg::Visitor, WindowHandler>
 {
 public:
-    WindowHandler(EditorContext& editor_ctx);
+    WindowHandler(EditorContext &editor_ctx);
 
-    virtual void apply(vsg::ConfigureWindowEvent& configureWindow) override;
+    virtual void apply(vsg::ConfigureWindowEvent &configureWindow) override;
 
 private:
-    EditorContext& editor_ctx;
+    EditorContext &editor_ctx;
 };
 
 #endif // EDITOR_WINDOW_HANDLER_H

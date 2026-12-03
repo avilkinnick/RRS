@@ -59,8 +59,10 @@ void KeyboardScaleState::confirm_transform() const
     const auto& command_manager = editor_ctx.command_manager;
     const auto& state_manager = editor_ctx.state_manager;
 
-    auto command = std::make_unique<ScaleObjectsCommand>(editor_ctx,
-        selected_objects, gizmo->get_curr_pos(), scale);
+    auto command = ScaleObjectsCommand::create(
+        editor_ctx, selected_objects, gizmo->get_curr_pos(), scale
+    );
+
     command_manager->push(std::move(command));
     state_manager->defer_switch_to(STATE_BASIC);
 }

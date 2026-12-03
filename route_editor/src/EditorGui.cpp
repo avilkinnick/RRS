@@ -776,7 +776,7 @@ void EditorGui::handle_rotation_drag(
     }
 
     vsg::dvec3 axis = {0.0, 0.0, 0.0};
-    double radians;
+    double radians = 0.0;
 
     for (int axis_index = 0; axis_index < 3; ++axis_index)
     {
@@ -793,9 +793,10 @@ void EditorGui::handle_rotation_drag(
     const auto& command_manager = editor_ctx.command_manager;
     const auto& gizmo = editor_ctx.gizmo;
 
-    auto command = std::make_unique<RotateObjectsCommand>(
-        editor_ctx, RouteObjects{object}, gizmo->get_curr_pos(), axis,
-        radians);
+    auto command = RotateObjectsCommand::create(
+        editor_ctx, {object}, gizmo->get_curr_pos(), axis, radians
+    );
+
     command_manager->push(std::move(command));
 
     dragging = false;
@@ -836,9 +837,10 @@ void EditorGui::handle_scale_drag(std::size_t index,
     const auto& command_manager = editor_ctx.command_manager;
     const auto& gizmo = editor_ctx.gizmo;
 
-    auto command = std::make_unique<ScaleObjectsCommand>(
-        editor_ctx, RouteObjects{object}, gizmo->get_curr_pos(),
-        total_scale);
+    auto command = ScaleObjectsCommand::create(
+        editor_ctx, {object}, gizmo->get_curr_pos(), total_scale
+    );
+
     command_manager->push(std::move(command));
 
     dragging = false;

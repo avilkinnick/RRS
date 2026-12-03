@@ -17,7 +17,7 @@
 
 static VkSampleCountFlags samples_bit_flag(int samples);
 
-WindowHandler::WindowHandler(EditorContext& editor_ctx)
+WindowHandler::WindowHandler(EditorContext &editor_ctx)
     : editor_ctx(editor_ctx)
 {
     const auto& window_settings = editor_ctx.window_settings;
@@ -32,9 +32,10 @@ WindowHandler::WindowHandler(EditorContext& editor_ctx)
     window_traits->screenNum = window_settings.screen_number;
     window_traits->windowTitle = window_settings.title;
 
-    window_traits->swapchainPreferences.presentMode
-        = window_settings.vsync ? VK_PRESENT_MODE_FIFO_KHR
-                                : VK_PRESENT_MODE_MAILBOX_KHR;
+    window_traits->swapchainPreferences.presentMode =
+        window_settings.vsync
+            ? VK_PRESENT_MODE_FIFO_KHR
+            : VK_PRESENT_MODE_MAILBOX_KHR;
 
     window_traits->samples = samples_bit_flag(window_settings.samples);
 
@@ -47,9 +48,9 @@ WindowHandler::WindowHandler(EditorContext& editor_ctx)
     window->clearColor().set(0.03f, 0.03f, 0.08f, 1.0f);
 }
 
-void WindowHandler::apply(vsg::ConfigureWindowEvent& configureWindow)
+void WindowHandler::apply(vsg::ConfigureWindowEvent &configureWindow)
 {
-    const auto& camera = editor_ctx.camera;
+    const auto &camera = editor_ctx.camera;
     if (!camera)
     {
         return;
