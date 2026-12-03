@@ -9,6 +9,7 @@
 #include "editor/ObjectSelector.h"
 #include "editor/Route.h"
 #include "editor/RouteObject.h"
+#include "editor/RouteObjects.h"
 #include "editor/StateManager.h"
 #include "editor/commands/AddObjectCommand.h"
 #include "editor/commands/Command.h"
@@ -735,16 +736,20 @@ void EditorGui::handle_translation_drag(std::size_t index,
         return;
     }
 
-    auto command = std::make_unique<TranslateObjectsCommand>(
-        editor_ctx, RouteObjects{object}, total_translation);
+    auto command = TranslateObjectsCommand::create(
+        editor_ctx, {object}, total_translation
+    );
+
     editor_ctx.command_manager->push(std::move(command));
 
     dragging = false;
 }
 
-void EditorGui::handle_rotation_drag(std::size_t index,
-                                     const vsg::ref_ptr<RouteObject>& object,
-                                     bool& dragging) const
+void EditorGui::handle_rotation_drag(
+    std::size_t index,
+    const vsg::ref_ptr<RouteObject>& object,
+    bool& dragging
+) const
 {
     std::string label = "rotation##" + std::to_string(index);
     static vsg::dvec3 total_rotation_deg = {0.0, 0.0, 0.0};

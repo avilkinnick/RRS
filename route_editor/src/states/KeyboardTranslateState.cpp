@@ -50,8 +50,9 @@ void KeyboardTranslateState::confirm_transform() const
     const auto& command_manager = editor_ctx.command_manager;
     const auto& state_manager = editor_ctx.state_manager;
 
-    auto command = std::make_unique<TranslateObjectsCommand>(editor_ctx,
-        selected_objects, prev_intersection - begin_intersection);
+    auto command = TranslateObjectsCommand::create(
+        editor_ctx, selected_objects, prev_intersection - begin_intersection
+    );
     command_manager->push(std::move(command));
     state_manager->defer_switch_to(STATE_BASIC);
 }

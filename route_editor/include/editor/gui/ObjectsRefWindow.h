@@ -14,8 +14,11 @@ class Route;
 class ObjectsRefWindow
 {
 public:
-    explicit ObjectsRefWindow(EditorContext &editor_ctx,
-                              ImGuiWindowFlags window_flags = 0);
+    explicit ObjectsRefWindow(
+        EditorContext &editor_ctx,
+        ImGuiWindowFlags window_flags = 0
+    );
+
     void show() const;
 
 private:

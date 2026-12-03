@@ -20,8 +20,10 @@
 
 #define SEARCH_BUF_SIZE 256
 
-ObjectsRefWindow::ObjectsRefWindow(EditorContext &editor_ctx,
-                                   ImGuiWindowFlags window_flags)
+ObjectsRefWindow::ObjectsRefWindow(
+    EditorContext &editor_ctx,
+    ImGuiWindowFlags window_flags
+)
     : editor_ctx(editor_ctx)
     , camera(*editor_ctx.camera)
     , command_manager(*editor_ctx.command_manager)
@@ -45,21 +47,29 @@ void ObjectsRefWindow::show() const
     ImGui::InputText("label", search_buf, SEARCH_BUF_SIZE);
 
     std::string search_lower = search_buf;
-    std::transform(search_lower.begin(), search_lower.end(),
-                   search_lower.begin(), ::tolower);
+    std::transform(
+        search_lower.begin(), search_lower.end(),
+        search_lower.begin(), ::tolower
+    );
 
-    if (ImGui::BeginTable("ObjectsRefTable", 2,
-                          ImGuiTableFlags_RowBg | ImGuiTableFlags_Borders |
-                          ImGuiTableFlags_SizingFixedFit))
+    if (ImGui::BeginTable(
+        "ObjectsRefTable", 2,
+        ImGuiTableFlags_RowBg | ImGuiTableFlags_Borders |
+            ImGuiTableFlags_SizingFixedFit
+    ))
     {
         for (const auto &[label, rel_path] : objects_ref)
         {
             std::string label_lower = label;
-            std::transform(label_lower.begin(), label_lower.end(),
-                           label_lower.begin(), ::tolower);
+            std::transform(
+                label_lower.begin(), label_lower.end(),
+                label_lower.begin(), ::tolower
+            );
 
-            if (search_buf[0] != '\0' &&
-                label_lower.find(search_lower) == std::string::npos)
+            if (
+                search_buf[0] != '\0' &&
+                label_lower.find(search_lower) == std::string::npos
+            )
             {
                 continue;
             }
@@ -85,13 +95,15 @@ void ObjectsRefWindow::show() const
 void ObjectsRefWindow::add_object(const std::string &label) const
 {
     const auto &paged_lod = route.get_paged_lods().at(label);
-    const vsg::dvec3 position = camera.get_look_at()->eye +
-                                camera.get_front() * 20.0;
+    const vsg::dvec3 position =
+        camera.get_look_at()->eye +
+        camera.get_front() * 20.0;
 
-    const auto object = RouteObject::create(editor_ctx, paged_lod, label,
-                                            position);
+    const auto object = RouteObject::create(
+        editor_ctx, paged_lod, label, position
+    );
 
-    auto command = std::make_unique<AddObjectCommand>(editor_ctx, object);
+    auto command = AddObjectCommand::create(editor_ctx, object);
     command->execute();
     command_manager.push(std::move(command));
 }

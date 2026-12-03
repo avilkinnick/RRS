@@ -7,6 +7,7 @@
 #include "editor/RouteObject.h"
 #include "editor/commands/Command.h"
 
+#include <memory>
 #include <vsg/app/Viewer.h>
 #include <vsg/core/Mask.h>
 #include <vsg/core/ref_ptr.h>
@@ -14,14 +15,17 @@
 #include <algorithm>
 #include <cstdio>
 
-AddObjectCommand::AddObjectCommand(EditorContext& editor_ctx,
-                                   const vsg::ref_ptr<RouteObject>& object)
-    : Command(editor_ctx)
-    , object_to_add(object)
-    , objects_to_deselect(editor_ctx.selected_objects)
+std::unique_ptr<AddObjectCommand> AddObjectCommand::create(
+    EditorContext& editor_ctx,
+    const vsg::ref_ptr<RouteObject>& object
+)
 {
-    update_description();
+    return std::unique_ptr<AddObjectCommand>(new AddObjectCommand(
+        editor_ctx, object
+    ));
 }
+
+AddObjectCommand::~AddObjectCommand() = default;
 
 void AddObjectCommand::execute()
 {
@@ -34,10 +38,10 @@ void AddObjectCommand::execute()
     vsg::observer_ptr<vsg::Viewer> observer_viewer(viewer);
     auto compile_result = viewer->compileManager->compile(object_to_add);
 
-    viewer->addUpdateOperation(MergeSwitch::create(observer_viewer,
-                                                editor_ctx.route,
-                                                vsg::MASK_ALL, object_to_add,
-                                                compile_result));
+    viewer->addUpdateOperation(MergeSwitch::create(
+        observer_viewer, editor_ctx.route,
+        vsg::MASK_ALL, object_to_add, compile_result
+    ));
 
     editor_ctx.static_objects.lock()->emplace_back(object_to_add);
 
@@ -68,13 +72,27 @@ void AddObjectCommand::undo()
     }
 
     editor_ctx.compile_info_nodes.lock()->emplace_back(
-        CompileInfoNode{editor_ctx.route});
+        CompileInfoNode{editor_ctx.route}
+    );
 
     editor_ctx.gizmo->update_visibility();
 }
 
 void AddObjectCommand::update_description()
 {
-    std::snprintf(description, COMMAND_DESCRIPTION_BUFFER_SIZE,
-                  "Add object: \"%s\"", object_to_add->label.c_str());
+    std::snprintf(
+        description, COMMAND_DESCRIPTION_BUFFER_SIZE,
+        "Add object: \"%s\"", object_to_add->label.c_str()
+    );
+}
+
+AddObjectCommand::AddObjectCommand(
+    EditorContext &editor_ctx,
+    const vsg::ref_ptr<RouteObject> &object
+)
+    : Command(editor_ctx)
+    , object_to_add(object)
+    , objects_to_deselect(editor_ctx.selected_objects)
+{
+    update_description();
 }

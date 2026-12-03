@@ -70,7 +70,7 @@ void BasicEditorState::handle_key_press()
     }
     else if (keyboard.pressed(ACTION_DELETE_OBJECTS))
     {
-        auto command = std::make_unique<DeleteObjectsCommand>(editor_ctx);
+        auto command = DeleteObjectsCommand::create(editor_ctx);
         command->execute();
         command_manager.push(std::move(command));
     }

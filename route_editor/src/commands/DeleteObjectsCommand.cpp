@@ -14,12 +14,15 @@
 
 #include <algorithm>
 #include <cstdio>
+#include <memory>
 
-DeleteObjectsCommand::DeleteObjectsCommand(EditorContext& editor_ctx)
-    : Command(editor_ctx)
-    , objects(editor_ctx.selected_objects)
+std::unique_ptr<DeleteObjectsCommand> DeleteObjectsCommand::create(
+    EditorContext &editor_ctx
+)
 {
-    update_description();
+    return std::unique_ptr<DeleteObjectsCommand>(new DeleteObjectsCommand(
+        editor_ctx
+    ));
 }
 
 void DeleteObjectsCommand::execute()
@@ -43,7 +46,8 @@ void DeleteObjectsCommand::execute()
     }
 
     editor_ctx.compile_info_nodes.lock()->emplace_back(
-        CompileInfoNode{editor_ctx.route});
+        CompileInfoNode{editor_ctx.route}
+    );
 
     editor_ctx.gizmo->update_visibility();
 }
@@ -58,10 +62,10 @@ void DeleteObjectsCommand::undo()
     for (const auto& object : objects)
     {
         auto compile_result = viewer->compileManager->compile(object);
-        viewer->addUpdateOperation(MergeSwitch::create(observer_viewer,
-                                                       editor_ctx.route,
-                                                       vsg::MASK_ALL, object,
-                                                       compile_result));
+        viewer->addUpdateOperation(MergeSwitch::create(
+            observer_viewer, editor_ctx.route,
+            vsg::MASK_ALL, object, compile_result
+        ));
 
         static_objects->emplace_back(object);
 
@@ -73,6 +77,15 @@ void DeleteObjectsCommand::undo()
 
 void DeleteObjectsCommand::update_description()
 {
-    std::snprintf(description, COMMAND_DESCRIPTION_BUFFER_SIZE,
-        "Delete objects: to delete: %zu objects", objects.size());
+    std::snprintf(
+        description, COMMAND_DESCRIPTION_BUFFER_SIZE,
+        "Delete objects: to delete: %zu objects", objects.size()
+    );
+}
+
+DeleteObjectsCommand::DeleteObjectsCommand(EditorContext &editor_ctx)
+    : Command(editor_ctx)
+    , objects(editor_ctx.selected_objects)
+{
+    update_description();
 }

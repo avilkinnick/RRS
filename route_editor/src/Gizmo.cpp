@@ -396,8 +396,9 @@ void Gizmo::apply(const vsg::ButtonReleaseEvent& buttonRelease)
         return;
     }
 
-    auto command = std::make_unique<TranslateObjectsCommand>(
-        editor_ctx, editor_ctx.selected_objects, total_translation);
+    auto command = TranslateObjectsCommand::create(
+        editor_ctx, editor_ctx.selected_objects, total_translation
+    );
     editor_ctx.command_manager->push(std::move(command));
 
     planes_switch->children[active_plain_index].mask = vsg::MASK_OFF;
