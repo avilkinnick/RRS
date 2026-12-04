@@ -5,25 +5,32 @@
 #include <vsg/core/Visitor.h>
 #include <vsg/ui/PointerEvent.h>
 
+namespace vsg
+{
+
+class ScrollWheelEvent;
+
+}
+
 class Mouse : public vsg::Inherit<vsg::Visitor, Mouse>
 {
 public:
-    virtual ~Mouse() = default;
+    virtual ~Mouse();
 
-    virtual void apply(vsg::ButtonPressEvent& buttonPress) override;
-    virtual void apply(vsg::ButtonReleaseEvent& buttonRelease) override;
-    virtual void apply(vsg::MoveEvent& moveEvent) override;
-    virtual void apply(vsg::ScrollWheelEvent& scrollWheel) override;
+    virtual void apply(vsg::ButtonPressEvent &buttonPress) override;
+    virtual void apply(vsg::ButtonReleaseEvent &buttonRelease) override;
+    virtual void apply(vsg::MoveEvent &moveEvent) override;
+    virtual void apply(vsg::ScrollWheelEvent &scrollWheel) override;
 
-    vsg::ButtonMask get_button_mask() const { return button_mask; }
-    bool is_lmb_pressed() const { return button_mask & vsg::BUTTON_MASK_1; }
-    bool is_mmb_pressed() const { return button_mask & vsg::BUTTON_MASK_2; }
-    bool is_rmb_pressed() const { return button_mask & vsg::BUTTON_MASK_3; }
-    int get_x() const { return x; }
-    int get_y() const { return y; }
-    int get_delta_x() const { return delta_x; }
-    int get_delta_y() const { return delta_y; }
-    float get_scroll() const { return scroll; }
+    vsg::ButtonMask get_button_mask() const;
+    bool is_lmb_pressed() const;
+    bool is_mmb_pressed() const;
+    bool is_rmb_pressed() const;
+    int get_x() const;
+    int get_y() const;
+    int get_delta_x() const;
+    int get_delta_y() const;
+    float get_scroll() const;
 
 private:
     vsg::ButtonMask button_mask;

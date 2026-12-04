@@ -3,7 +3,9 @@
 #include <vsg/ui/PointerEvent.h>
 #include <vsg/ui/ScrollWheelEvent.h>
 
-void Mouse::apply(vsg::ButtonPressEvent& buttonPress)
+Mouse::~Mouse() = default;
+
+void Mouse::apply(vsg::ButtonPressEvent &buttonPress)
 {
     if (buttonPress.handled)
     {
@@ -13,7 +15,7 @@ void Mouse::apply(vsg::ButtonPressEvent& buttonPress)
     button_mask = buttonPress.mask;
 }
 
-void Mouse::apply(vsg::ButtonReleaseEvent& buttonRelease)
+void Mouse::apply(vsg::ButtonReleaseEvent &buttonRelease)
 {
     if (buttonRelease.handled)
     {
@@ -23,7 +25,7 @@ void Mouse::apply(vsg::ButtonReleaseEvent& buttonRelease)
     button_mask = buttonRelease.mask;
 }
 
-void Mouse::apply(vsg::MoveEvent& moveEvent)
+void Mouse::apply(vsg::MoveEvent &moveEvent)
 {
     if (moveEvent.handled)
     {
@@ -43,7 +45,7 @@ void Mouse::apply(vsg::MoveEvent& moveEvent)
     prev_y = y;
 }
 
-void Mouse::apply(vsg::ScrollWheelEvent& scrollWheel)
+void Mouse::apply(vsg::ScrollWheelEvent &scrollWheel)
 {
     if (scrollWheel.handled)
     {
@@ -51,4 +53,49 @@ void Mouse::apply(vsg::ScrollWheelEvent& scrollWheel)
     }
 
     scroll = scrollWheel.delta.y;
+}
+
+vsg::ButtonMask Mouse::get_button_mask() const
+{
+    return button_mask;
+}
+
+bool Mouse::is_lmb_pressed() const
+{
+    return button_mask & vsg::BUTTON_MASK_1;
+}
+
+bool Mouse::is_mmb_pressed() const
+{
+    return button_mask & vsg::BUTTON_MASK_2;
+}
+
+bool Mouse::is_rmb_pressed() const
+{
+    return button_mask & vsg::BUTTON_MASK_3;
+}
+
+int Mouse::get_x() const
+{
+    return x;
+}
+
+int Mouse::get_y() const
+{
+    return y;
+}
+
+int Mouse::get_delta_x() const
+{
+    return delta_x;
+}
+
+int Mouse::get_delta_y() const
+{
+    return delta_y;
+}
+
+float Mouse::get_scroll() const
+{
+    return scroll;
 }

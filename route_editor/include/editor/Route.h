@@ -14,6 +14,9 @@ struct EditorContext;
 
 class Route : public vsg::Inherit<vsg::Switch, Route>
 {
+private:
+    using PagedLods = std::map<std::string_view, vsg::ref_ptr<vsg::PagedLOD>>;
+
 public:
     std::string route_dir;
 
@@ -22,7 +25,7 @@ public:
 
     void load();
 
-    std::map<std::string_view, vsg::ref_ptr<vsg::PagedLOD>>& get_paged_lods()
+    PagedLods& get_paged_lods()
     {
         return paged_lods;
     }
@@ -36,7 +39,7 @@ private:
 
 private:
     EditorContext& editor_ctx;
-    std::map<std::string_view, vsg::ref_ptr<vsg::PagedLOD>> paged_lods;
+    PagedLods paged_lods;
 };
 
 #endif // ROUTE_H
