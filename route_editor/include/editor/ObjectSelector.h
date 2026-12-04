@@ -1,5 +1,5 @@
-#ifndef OBJECT_SELECTOR_H
-#define OBJECT_SELECTOR_H
+#ifndef EDITOR_OBJECT_SELECTOR_H
+#define EDITOR_OBJECT_SELECTOR_H
 
 #include <vsg/core/Inherit.h>
 #include <vsg/core/Visitor.h>
@@ -26,4 +26,4 @@ private:
     EditorContext& editor_ctx;
 };
 
-#endif // OBJECT_SELECTOR_H
+#endif // EDITOR_OBJECT_SELECTOR_H

@@ -157,6 +157,11 @@ const vsg::ref_ptr<vsg::LookAt>& Camera::get_look_at() const
     return look_at;
 }
 
+const vsg::dvec3& Camera::get_pos() const
+{
+    return look_at->eye;
+}
+
 const vsg::dmat4& Camera::get_inv_proj_mat() const
 {
     return inv_proj_mat;

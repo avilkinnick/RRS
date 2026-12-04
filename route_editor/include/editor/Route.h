@@ -1,5 +1,5 @@
-#ifndef ROUTE_H
-#define ROUTE_H
+#ifndef EDITOR_ROUTE_H
+#define EDITOR_ROUTE_H
 
 #include <vsg/core/Inherit.h>
 #include <vsg/core/ref_ptr.h>
@@ -42,4 +42,4 @@ private:
     PagedLods paged_lods;
 };
 
-#endif // ROUTE_H
+#endif // EDITOR_ROUTE_H

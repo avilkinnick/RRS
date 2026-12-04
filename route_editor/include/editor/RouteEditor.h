@@ -1,5 +1,5 @@
-#ifndef ROUTE_EDITOR_H
-#define ROUTE_EDITOR_H
+#ifndef EDITOR_ROUTE_EDITOR_H
+#define EDITOR_ROUTE_EDITOR_H
 
 #include "editor/EditorContext.h"
 
@@ -30,4 +30,4 @@ private:
     vsg::ref_ptr<WindowHandler> window_handler_;
 };
 
-#endif // ROUTE_EDITOR_H
+#endif // EDITOR_ROUTE_EDITOR_H

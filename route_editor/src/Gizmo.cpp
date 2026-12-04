@@ -481,7 +481,7 @@ void Gizmo::update_visibility()
                                  ? vsg::MASK_OFF
                                  : MASK_GUI1 | MASK_CLICKABLE;
 
-    const vsg::dvec3& camera_pos = camera.get_look_at()->eye;
+    const vsg::dvec3& camera_pos = camera.get_pos();
     const double fov_rad = vsg::radians(camera.get_perspective()->fieldOfViewY);
 
     const double dist_to_camera = vsg::length(curr_pos - camera_pos);

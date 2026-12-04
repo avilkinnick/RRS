@@ -13,10 +13,12 @@ struct EditorContext;
 class TransformObjectsCommand : public Command
 {
 public:
-    TransformObjectsCommand(EditorContext& context,
-                            const RouteObjects& objects);
+    TransformObjectsCommand(
+        EditorContext &context,
+        const RouteObjects &objects
+    );
 
-    virtual ~TransformObjectsCommand() override = default;
+    virtual ~TransformObjectsCommand() override;
 
     virtual void undo() override;
 

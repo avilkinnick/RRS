@@ -29,7 +29,7 @@ public:
     bool pressed_once(Action action, bool ignore_handled_keys = true) const;
 
 private:
-    const KeyBindings& key_bindings_;
+    const KeyBindings& key_bindings;
     std::uint16_t modifiers = 0;
 };
 

@@ -1,5 +1,5 @@
-#ifndef MASK_H
-#define MASK_H
+#ifndef EDITOR_MASK_H
+#define EDITOR_MASK_H
 
 enum Mask
 {
@@ -13,4 +13,4 @@ enum Mask
     MASK_CLICKABLE = 0x08
 };
 
-#endif // MASK_H
+#endif // EDITOR_MASK_H

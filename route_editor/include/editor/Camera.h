@@ -50,6 +50,7 @@ public:
     const vsg::ref_ptr<vsg::Orthographic>& get_orthographic() const;
 
     const vsg::ref_ptr<vsg::LookAt>& get_look_at() const;
+    const vsg::dvec3& get_pos() const;
 
     const vsg::dmat4& get_inv_proj_mat() const;
 

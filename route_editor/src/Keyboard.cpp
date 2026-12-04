@@ -6,7 +6,7 @@
 #include <vsg/ui/KeyEvent.h>
 
 Keyboard::Keyboard(const KeyBindings& key_bindings)
-    : key_bindings_{key_bindings}
+    : key_bindings(key_bindings)
 {
 }
 
@@ -58,12 +58,12 @@ bool Keyboard::pressed_once(vsg::KeySymbol key, bool ignore_handled_keys) const
 
 bool Keyboard::pressed(Action action, bool ignore_handled_keys) const
 {
-    return (key_bindings_.modifiers[action] == modifiers) &&
-        vsg::Keyboard::pressed(key_bindings_.keys[action], ignore_handled_keys);
+    return (key_bindings.modifiers[action] == modifiers) &&
+        vsg::Keyboard::pressed(key_bindings.keys[action], ignore_handled_keys);
 }
 
 bool Keyboard::pressed_once(Action action, bool ignore_handled_keys) const
 {
-    return (key_bindings_.modifiers[action] == modifiers) &&
-        pressed_once(key_bindings_.keys[action], ignore_handled_keys);
+    return (key_bindings.modifiers[action] == modifiers) &&
+        pressed_once(key_bindings.keys[action], ignore_handled_keys);
 }

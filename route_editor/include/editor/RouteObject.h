@@ -1,5 +1,5 @@
-#ifndef ROUTE_OBJECT_H
-#define ROUTE_OBJECT_H
+#ifndef EDITOR_ROUTE_OBJECT_H
+#define EDITOR_ROUTE_OBJECT_H
 
 #include "editor/RouteObjects.h"
 
@@ -101,4 +101,4 @@ private:
     vsg::ref_ptr<vsg::PagedLOD> paged_lod;
 };
 
-#endif // ROUTE_OBJECT_H
+#endif // EDITOR_ROUTE_OBJECT_H

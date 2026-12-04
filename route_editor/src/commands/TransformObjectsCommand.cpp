@@ -7,22 +7,26 @@
 #include <cstddef>
 
 TransformObjectsCommand::TransformObjectsCommand(
-    EditorContext& context,
-    const RouteObjects& objects
+    EditorContext &context,
+    const RouteObjects &objects
 )
     : Command(context)
     , objects(objects)
 {
     initial_matrices.reserve(objects.size());
 
-    for (const auto& object : objects)
+    for (const auto &object : objects)
+    {
         initial_matrices.emplace_back(object->get_initial_matrix());
+    }
 }
+
+TransformObjectsCommand::~TransformObjectsCommand() = default;
 
 void TransformObjectsCommand::undo()
 {
     std::size_t index = 0;
-    for (const auto& object : objects)
+    for (const auto &object : objects)
     {
         object->set_matrix(initial_matrices[index]);
         ++index;
